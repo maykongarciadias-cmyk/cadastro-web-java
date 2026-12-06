@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Web MySQL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- TELA DE LOGIN -->
+    <div id="telaLogin" class="container" style="max-width: 420px; margin-top: 40px;">
+        <div class="card">
+            <h2>Acesso Restrito</h2>
+            <form id="formLogin">
+                <div class="input-group">
+                    <label for="loginUsuario">Usuário</label>
+                    <input type="text" id="loginUsuario" required placeholder="Digite o usuário">
+                </div>
+                <div class="input-group">
+                    <label for="loginSenha">Senha</label>
+                    <input type="password" id="loginSenha" required placeholder="Digite a senha">
+                </div>
+                <button type="submit">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SISTEMA PRINCIPAL (Oculto até o login) -->
+    <div id="sistemaPrincipal" class="container" style="display: none;">
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h1 style="margin-bottom: 0;">Cadastro de Pessoas</h1>
+                <button type="button" onclick="sair()" class="btn-excluir">Sair</button>
+            </div>
+
+            <form id="formCadastro">
+                <div class="input-group">
+                    <label for="codigo">Código</label>
+                    <input type="text" id="codigo" required placeholder="Ex: 003">
+                </div>
+                <div class="input-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" required placeholder="Digite o nome completo">
+                </div>
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" required placeholder="exemplo@email.com">
+                </div>
+                <div class="input-group">
+                    <label for="dataNascimento">Data de Nascimento</label>
+                    <input type="date" id="dataNascimento" required>
+                </div>
+                <button type="submit">Salvar Registro</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Registros Salvos</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Data de Nascimento</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaCorpo">
+                        <!-- Os dados do MySQL serão carregados aqui -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
